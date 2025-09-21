@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Detector</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <h1>AI Video Detector</h1>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="14,2 14,8 20,8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="10,9 9,9 8,9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Upload Video for Analysis</h3>
+                    <p>Drop a video file here or click to browse</p>
+                    <input type="file" id="videoInput" accept="video/*" hidden>
+                    <button class="upload-btn" id="uploadBtn">Choose Video File</button>
+                </div>
+                
+                <div class="url-input-section">
+                    <h4>Or analyze video from URL</h4>
+                    <div class="url-input-group">
+                        <input type="url" id="videoUrl" placeholder="Enter video URL (YouTube, etc.)" class="url-input">
+                        <button id="analyzeUrlBtn" class="analyze-btn">Analyze</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analysis Section -->
+            <section class="analysis-section" id="analysisSection" style="display: none;">
+                <div class="analysis-header">
+                    <h3>Analysis in Progress...</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">Initializing analysis...</p>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="result-card">
+                    <div class="result-header">
+                        <div class="result-icon" id="resultIcon">
+                            <!-- Icon will be inserted by JavaScript -->
+                        </div>
+                        <h3 id="resultTitle">Analysis Complete</h3>
+                    </div>
+                    
+                    <div class="result-content">
+                        <div class="confidence-score">
+                            <span class="label">Confidence Score:</span>
+                            <div class="score-bar">
+                                <div class="score-fill" id="scoreFill"></div>
+                                <span class="score-text" id="scoreText">0%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="result-details" id="resultDetails">
+                            <!-- Details will be populated by JavaScript -->
+                        </div>
+                        
+                        <div class="warning-indicators" id="warningIndicators">
+                            <!-- Warning indicators will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="new-analysis-btn" id="newAnalysisBtn">Analyze Another Video</button>
+            </section>
+
+            <!-- Education Section -->
+            <section class="education-section">
+                <h3>🎓 Learn to Spot Fake Videos</h3>
+                <div class="tips-container">
+                    <div class="tip-card">
+                        <div class="tip-icon">👁️</div>
+                        <h4>Visual Inconsistencies</h4>
+                        <p>Look for unnatural facial movements, inconsistent lighting, or blurring around face edges.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">🔊</div>
+                        <h4>Audio Mismatches</h4>
+                        <p>Check if lip-sync is off, voice quality changes, or background audio seems inconsistent.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">⚡</div>
+                        <h4>Technical Artifacts</h4>
+                        <p>Watch for pixelation, compression artifacts, or unusual video quality patterns.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">🔍</div>
+                        <h4>Context Clues</h4>
+                        <p>Verify the source, check publication date, and cross-reference with reliable news sources.</p>
+                    </div>
+                </div>
+                
+                <div class="learn-more">
+                    <button class="learn-more-btn" id="learnMoreBtn">Learn More About Deepfakes</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="popup-pro.js"></script>
+</body>
+</html>
+
